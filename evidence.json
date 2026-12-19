@@ -1,0 +1,132 @@
+{
+  "chainId": 61999,
+  "address": "0x4F20F2Da9C80256d3ca3058Cc6eBd3d0B04c6828",
+  "owner": "0xf252AA952ddc6BA53F81091Fa081F8d7F6102487",
+  "transactions": [
+    {
+      "hash": "0x634dd989e27d47a3ecfbe45327c83cd81eeb3f3d645139010c48873016ff68e4",
+      "method": "deploy",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "created": "2026-12-19T17:20:35.323512+00:00"
+    },
+    {
+      "hash": "0xcd9beee356fbc4402b2b8670b468ddf0784a07e1b5c0c9022498e511f44dda8d",
+      "method": "play",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "created": "2026-12-19T17:21:11.325668+00:00"
+    },
+    {
+      "hash": "0x496fc0ad17bd5d8e123149f295ee5cf54ccab409fe2bb8843b8fa61c9c06e1a8",
+      "method": "play",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "leaderOnly": false,
+      "created": "2026-12-19T17:22:19.194803+00:00"
+    }
+  ],
+  "reads": [
+    {
+      "functionName": "best",
+      "args": [
+        "0xf252AA952ddc6BA53F81091Fa081F8d7F6102487"
+      ],
+      "result": {
+        "path": [
+          7,
+          4,
+          12,
+          18,
+          10
+        ],
+        "score": 425,
+        "board": [
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            5,
+            2,
+            13
+          ],
+          [
+            6,
+            2,
+            14
+          ],
+          [
+            7,
+            2,
+            15
+          ],
+          [
+            8,
+            2,
+            16
+          ],
+          [
+            9,
+            2,
+            17
+          ],
+          [
+            10,
+            2,
+            18
+          ],
+          [
+            11,
+            3,
+            1
+          ],
+          [
+            12,
+            3,
+            2
+          ],
+          [
+            13,
+            3,
+            13
+          ],
+          [
+            14,
+            3,
+            14
+          ],
+          [
+            15,
+            3,
+            15
+          ],
+          [
+            16,
+            3,
+            16
+          ],
+          [
+            17,
+            3,
+            17
+          ],
+          [
+            18,
+            3,
+            18
+          ]
+        ],
+        "wins": 2
+      }
+    }
+  ]
+}
