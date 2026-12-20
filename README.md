@@ -1,5 +1,7 @@
 # Ion Trail
 
+**[Open live app](https://xiaoyu7799.github.io/iontrail-genlayer/)** · GenLayer Studionet · Select **Public record** to read on-chain data without connecting a wallet.
+
 **Projects · Games**
 
 A classroom can compare puzzle runs without accepting a score supplied by a browser. Players submit only five atomic numbers. GenLayer validators recover the board, and the contract computes a personal best under the signing address.
