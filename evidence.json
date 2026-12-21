@@ -1,132 +1,105 @@
 {
   "chainId": 61999,
-  "address": "0x4F20F2Da9C80256d3ca3058Cc6eBd3d0B04c6828",
-  "owner": "0xf252AA952ddc6BA53F81091Fa081F8d7F6102487",
+  "owner": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
   "transactions": [
     {
-      "hash": "0x634dd989e27d47a3ecfbe45327c83cd81eeb3f3d645139010c48873016ff68e4",
+      "hash": "0x9a6235b5b8101ff57fc67798979fed88b3dc8d106efeb3548090269401443726",
       "method": "deploy",
+      "args": [],
+      "sender": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "leaderOnly": false,
-      "created": "2026-12-19T17:20:35.323512+00:00"
+      "leaderOnly": false
     },
     {
-      "hash": "0xcd9beee356fbc4402b2b8670b468ddf0784a07e1b5c0c9022498e511f44dda8d",
-      "method": "play",
+      "hash": "0x070a5eb606accc0150817faffbe0fe4673c2001e8eda0c5a2328a7f34fb7dbed",
+      "method": "explain",
+      "args": [
+        "Na",
+        "It gains three electrons to become negatively charged."
+      ],
+      "sender": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "leaderOnly": false,
-      "created": "2026-12-19T17:21:11.325668+00:00"
+      "leaderOnly": false
     },
     {
-      "hash": "0x496fc0ad17bd5d8e123149f295ee5cf54ccab409fe2bb8843b8fa61c9c06e1a8",
-      "method": "play",
+      "hash": "0x23f1d98ce8a256928bc0bd4f2eaf81d04555e50755724a0145f1ccc27c988659",
+      "method": "explain",
+      "args": [
+        "Na",
+        "Sodium loses its lone 3s electron, leaving the closed neon shell and one more proton than electrons, hence +1."
+      ],
+      "sender": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
       "status": "FINALIZED",
       "execution": "FINISHED_WITH_RETURN",
-      "leaderOnly": false,
-      "created": "2026-12-19T17:22:19.194803+00:00"
+      "leaderOnly": false
+    },
+    {
+      "hash": "0xf2dd3e43af34c81169f19bf8eb339ec60da1243d85bf4da180fbd5fad89815f1",
+      "method": "explain",
+      "args": [
+        "Mg",
+        "Magnesium loses two outer 3s electrons to leave a full neon-like shell. Its protons stay unchanged, so the ion has charge +2."
+      ],
+      "sender": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "leaderOnly": false
+    },
+    {
+      "hash": "0x1a131b0876700f649c40be0a64e5de66f60532b01a17bee55a9fca4c24f58392",
+      "method": "explain",
+      "args": [
+        "Ar",
+        "Argon has a complete 3s2 3p6 octet. Removing an electron costs much energy while adding one would require a new shell, so simple ion formation is unfavorable."
+      ],
+      "sender": "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F",
+      "status": "FINALIZED",
+      "execution": "FINISHED_WITH_RETURN",
+      "leaderOnly": false
     }
   ],
   "reads": [
     {
       "functionName": "best",
       "args": [
-        "0xf252AA952ddc6BA53F81091Fa081F8d7F6102487"
+        "0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F"
       ],
       "result": {
-        "path": [
-          7,
-          4,
-          12,
-          18,
-          10
+        "level": 3,
+        "tries": 0,
+        "score": 290,
+        "solved": [
+          {
+            "symbol": "Na",
+            "points": 90,
+            "explanation": "Sodium loses its lone 3s electron, leaving the closed neon shell and one more proton than electrons, hence +1."
+          },
+          {
+            "symbol": "Mg",
+            "points": 100,
+            "explanation": "Magnesium loses two outer 3s electrons to leave a full neon-like shell. Its protons stay unchanged, so the ion has charge +2."
+          },
+          {
+            "symbol": "Ar",
+            "points": 100,
+            "explanation": "Argon has a complete 3s2 3p6 octet. Removing an electron costs much energy while adding one would require a new shell, so simple ion formation is unfavorable."
+          }
         ],
-        "score": 425,
-        "board": [
-          [
+        "last": {
+          "symbol": "Ar",
+          "answer": "Argon has a complete 3s2 3p6 octet. Removing an electron costs much energy while adding one would require a new shell, so simple ion formation is unfavorable.",
+          "grade": "SOUND",
+          "facts": [
+            "Ar",
             3,
-            2,
-            1
-          ],
-          [
-            4,
-            2,
-            2
-          ],
-          [
-            5,
-            2,
-            13
-          ],
-          [
-            6,
-            2,
-            14
-          ],
-          [
-            7,
-            2,
-            15
-          ],
-          [
-            8,
-            2,
-            16
-          ],
-          [
-            9,
-            2,
-            17
-          ],
-          [
-            10,
-            2,
-            18
-          ],
-          [
-            11,
-            3,
-            1
-          ],
-          [
-            12,
-            3,
-            2
-          ],
-          [
-            13,
-            3,
-            13
-          ],
-          [
-            14,
-            3,
-            14
-          ],
-          [
-            15,
-            3,
-            15
-          ],
-          [
-            16,
-            3,
-            16
-          ],
-          [
-            17,
-            3,
-            17
-          ],
-          [
             18,
-            3,
-            18
+            "1s2 2s2 2p6 3s2 3p6"
           ]
-        ],
-        "wins": 2
+        }
       }
     }
-  ]
+  ],
+  "address": "0x7Aa709360267075e814f690ADEdC326A667A4202"
 }

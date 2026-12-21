@@ -11,17 +11,25 @@
     </header>
     <article>
       <div>
-        <small>01 / ATOMIC NUMBERS</small>
-        <h1>Make 51.</h1>
-        Pick five different tiles. Move within a period, then a group. Repeat.
-        Longer group jumps along a row earn more points.
+        <small id="round"></small>
+        <h1 id="title"></h1>
+        <div id="question"></div>
       </div>
-      <aside><small>SUM / 51</small><strong id="sum">0</strong></aside>
+      <aside><small>POINTS</small><strong id="sum">0</strong></aside>
     </article>
     <div id="tiles"></div>
-    <section><span id="path"></span><button id="undo">↶ Undo</button></section>
+    <section>
+      <label for="answer" id="pick">Select an element</label
+      ><small>12–480 characters</small>
+    </section>
+    <textarea
+      id="answer"
+      maxlength="480"
+      placeholder="Explain what happens to the outer electrons and why…"
+    ></textarea>
+    <p>Answers are public. Each retry costs 10 potential points, down to 40.</p>
     <footer>
-      <button id="send">Record best ↗</button
+      <button id="send">Submit explanation ↗</button
       ><button id="read">Public record</button
       ><button id="resume" hidden>Check receipt</button>
     </footer>

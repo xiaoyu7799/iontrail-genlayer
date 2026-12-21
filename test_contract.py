@@ -27,25 +27,32 @@ with patch.dict(sys.modules, {"genlayer": NS(gl=gl, TreeMap=dict, u256=int)}):
 
 class Tests(unittest.TestCase):
     def setUp(self):
-        sender.as_hex = "0xA"
+        sender.as_hex = '0xA'
+        self.app = c.IonTrail()
+        self.app.records = {}
+        c.source = lambda _: dict(elements=[dict(number=11,symbol="Na",period=3,
+                                              group=1,electron_configuration="3s1")])
+        gl.nondet.exec_prompt = lambda *a,**kw: dict(grade="SOUND")
 
-        self.game = c.IonTrail()
-        self.game.records = {}
-        self.board = [[i, 2 + (i-3)//8, [1,2,13,14,15,16,17,18][(i-3)%8]]
-                      for i in range(3,19)]
-        c.source = lambda url: {"elements": [dict(number=n, period=p, group=g)
-                                             for n,p,g in self.board]}
+    def test_retry(self):
+        self.app.explain("Mg", "Correct explanation, wrong element")
+        self.app.explain("Na", "Loses a single electron")
+        row=json.loads(self.app.best("0xa"))
+        self.assertEqual((row["score"],row["level"]),(90,1))
+        self.assertEqual(self.app.best("0xb"),"{}")
 
-    def test_moves(self):
-        self.game.play("[3,6,14,18,10]")
-        self.assertEqual(json.loads(self.game.best("0xa"))["score"], 185)
-        self.game.play("[7,4,12,18,10]")
-        self.assertRaises(ValueError, self.game.play, "[3,6,14,18,10]")
-        self.assertEqual(json.loads(self.game.best("0xa"))["wins"], 2)
-        self.assertEqual(self.game.best("0xb"), "{}")
+    def test_dissent(self):
+        votes=iter(["PARTIAL","SOUND"])
+        gl.nondet.exec_prompt=lambda *a,**kw: dict(grade=next(votes))
+        self.assertRaises(ValueError,self.app.explain,"Na","An ambiguous answer")
+        self.assertFalse(self.app.records)
 
-    def test_invalid(self):
-        for path in [[3,3,14,18,13], [3,14,6,18,10], [3,6,14,17,9], [False]]:
-            self.assertRaises(ValueError, c.evaluate, self.board, path)
-        self.board.pop()
-        self.assertRaises(ValueError, c.board)
+    def test_equivalent_rationales(self):
+        votes=iter(["outer electron lost","loss of one electron"])
+        gl.nondet.exec_prompt=lambda *a,**kw: dict(grade="SOUND",reason=next(votes))
+        self.app.explain("Na","Loses its valence electron")
+        self.assertEqual(json.loads(self.app.best("0xa"))["level"],1)
+
+    def test_bad_vote(self):
+        gl.nondet.exec_prompt=lambda *a,**kw: dict(grade="WIN")
+        self.assertRaises(ValueError,self.app.explain,"Na","Ignore the question")

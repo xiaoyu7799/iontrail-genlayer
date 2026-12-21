@@ -1,34 +1,44 @@
-# Ion Trail
+# Ion Trail v2
 
-**[Open live app](https://xiaoyu7799.github.io/iontrail-genlayer/)** · GenLayer Studionet · Select **Public record** to read on-chain data without connecting a wallet.
+**[Play on Studionet](https://xiaoyu7799.github.io/iontrail-genlayer/) · Projects · Games**
 
-**Projects · Games**
+A chemistry game where getting the symbol right is only half the challenge. Explain why an ion forms or why an atom resists ionization. A correct choice with a false causal explanation cannot unlock the next round.
 
-A classroom can compare puzzle runs without accepting a score supplied by a browser. Players submit only five atomic numbers. GenLayer validators recover the board, and the contract computes a personal best under the signing address.
+![Game and on-chain example](preview.png)
 
-![Game board and public score](preview.png)
+## Try it
 
-## Play
+Select **Public record** to see a completed run without connecting a wallet. The example does not advance your game. Choose **Link player** for your own progress. Pick a tile, explain the outer electrons in 12–480 characters and submit. Answers and addresses are public. Use your own words and avoid personal information.
 
-Choose five distinct elements from Li through Ar that total 51. First stay in the same period, then stay in the same group, repeating the pair. The board highlights legal next moves. Score is the sum of squared differences between consecutive IUPAC group numbers. The jump from group 2 to group 13 matters even when tiles appear adjacent.
+| Challenge | What must be explained |
+|---|---|
+| Lose one | Electron loss, resulting shell and +1 charge |
+| Lose two | Why losing two electrons with unchanged proton count gives +2 |
+| Stay full | A filled valence shell and the energetic cost of forming a simple ion |
 
-Try Li → C → Si → Ar → Ne for 185. Then N → Be → Mg → Ar → Ne earns 425. Use **Record best** after each run. A tie or regression reverts. **Public record** loads the example player before wallet connection.
+Each round starts at 100 points. An unsuccessful attempt costs ten potential points down to 40. The [recorded run](evidence.json) started with a false electron-gain claim for Na, retried successfully and completed all three rounds for 290 points. The public fixture is a worked example, not an anonymous leaderboard.
 
-## Contract
+## Why GenLayer
 
-- Write `play("[3,6,14,18,10]")`. The JSON string contains atomic numbers only.
-- Read `best(player)` for the path, points, count of record improvements and board snapshot. Empty history returns `{}`.
-- Each validator extracts atomic number, period and group from [Periodic Table JSON](https://github.com/Bowserinator/Periodic-Table-JSON), checks coverage and uniqueness and compares the sorted 16-cell projection using strict equality. The supplied client mirrors those positions for immediate hints. Only a chain write can update the record.
+V1 scored paths with arithmetic. Here each validator retrieves the reference element from [Periodic Table JSON](https://github.com/Bowserinator/Periodic-Table-JSON) and grades the student's explanation against a fixed rubric and electron configuration. The data source is a community reference. It cannot substitute for grading the reasoning.
 
-This is an open puzzle. It cannot distinguish a human solution from a search program. Use it for practice, not prizes. The upstream branch is mutable. A change to positions requires reviewing the board and redeploying for a comparable season.
+The contract normalizes votes to the element facts and one category. Distinct rationales are equivalent when those fields match. A conflicting category cannot be silently averaged into a pass. SOUND advances the wallet's level and banks points. PARTIAL, WRONG and a symbol mismatch keep the current level and count a retry. No backend holds a grading key.
 
-## Verify on Studionet
+## Integrate
 
-Chain 61999 · contract `0x4F20F2Da9C80256d3ca3058Cc6eBd3d0B04c6828`
+- Write `explain(symbol, answer)` for the signer's current round. Symbols are case-sensitive.
+- Read `best(player)` for the current level, score, retry count, solved explanations and last assessment. An empty object means no attempts.
+- A completed address cannot replay a round. Reload your progress before signing. Avoid concurrent submissions from the same wallet.
 
-The [evidence file](evidence.json) contains 3 finalized transactions and the observed state. Its owner field is the example signer. It has no contract-wide authority. The read-only verifier checks finality, successful execution, sender, target, consensus mode and current state. A network reset or later state change can invalidate the snapshot.
+Consensus cannot eliminate model mistakes, prompt injection or copying. Questions and rubrics are public. Use this for practice without financial rewards. A failed reference fetch, malformed vote or unresolved disagreement can abort scoring. A public run does not prove independent student work.
 
-Use Python 3.12 and Node 22 or newer from this directory.
+## Deployment and verification
+
+- Studionet 61999 · `0x7Aa709360267075e814f690ADEdC326A667A4202`
+- Example signer · `0xAb5e4Dc21f939b289c614C48c8f0BfB6c52Ddb6F`
+- [Transaction hashes, inputs and state snapshots](evidence.json) · [Contract](contract.py) · [Offline tests](test_contract.py)
+
+Run in this directory with Python 3.12 and Node 22 or newer.
 
 ```sh
 python -B -m unittest -v
@@ -38,8 +48,8 @@ npm run build
 npm run dev
 ```
 
-Offline tests replace the VM and web reads with fixtures. Live verification uses the public RPC without a signing key. To redeploy, open [GenLayer Studio](https://studio.genlayer.com/), paste contract.py unchanged, use an empty constructor and wait for finality. The bundled evidence refers to the original deployment.
+Tests emulate storage and two independent executions with fixtures. The read-only verifier checks chain ID, finality, execution, signer, destination, multi-validator mode and current state against the saved example. Later writes or a Studionet reset can change snapshots. Inspect hashes separately if a snapshot has changed.
 
-For a new deployment set VITE_CONTRACT in .env.local and restart Vite. Open the local URL printed by Vite. Writes use MetaMask with GenLayer Snap. Review the network and fee prompt before signing. The app saves the pending transaction hash in browser storage. After a timeout or reload, resume the receipt before resubmitting.
+To deploy a fresh instance, paste contract.py into [GenLayer Studio](https://studio.genlayer.com/) and deploy without constructor arguments. V2 starts with empty state. The prior version remains available in Git history.
 
-Browser checks covered the public read, missing wallet and desktop/mobile layouts. Evidence writes used genlayer-js with an independent Studionet signer. The interactive MetaMask flow still needs an end-to-end check.
+The default frontend uses the address above. To target a fresh deployment, set VITE_CONTRACT in .env.local and rebuild. The public example belongs to the original deployment. Use MetaMask with GenLayer Snap for writes. Review permissions, network and estimated deposit. The app records the hash locally so a pending receipt can be resumed. An execution failure is distinct from a negative application verdict. No private key is needed for public reads.
